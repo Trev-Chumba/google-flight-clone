@@ -47,7 +47,7 @@ export default function Flights() {
           country: data.country_name,
         });
       } catch (error) {
-        console.error('Failed to fetch IP location:', error);
+        console.error('Failure!!:', error);
       }
     };
 
@@ -76,7 +76,7 @@ export default function Flights() {
           maxWidth: '1248px',
           position: 'relative',
           overflow: 'hidden',
-          alignItems: 'center', // Vertical center
+          alignItems: 'center',
           justifyContent: 'center',
           flexDirection: 'column',
         }}

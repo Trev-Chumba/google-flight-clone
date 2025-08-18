@@ -217,8 +217,9 @@ export default function SideBar({ isDrawerOpen, onClose }) {
         '& .MuiDrawer-paper': {
           width: 240,
           boxSizing: 'border-box',
-          position: 'relative',
-          height: '100%',
+          position: 'fixed', // keep fixed
+          top: '64px', // offset to avoid navbar
+          height: `calc(100% - 64px)`,
         },
       }}
     >
