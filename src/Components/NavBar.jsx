@@ -7,6 +7,10 @@ import {
   Flight,
   LocalHotel,
   House,
+  LightModeOutlined,
+  DarkMode,
+  Check,
+  AppsRounded,
 } from '@mui/icons-material';
 import {
   AppBar,
@@ -17,18 +21,27 @@ import {
   Menu,
   MenuItem,
   Stack,
-  Button,
+  useColorScheme,
+  ListItemText,
+  ListItemIcon,
+  Tooltip,
 } from '@mui/material';
 import '@fontsource/poppins/400.css';
 import '@fontsource/poppins/700.css';
+import { NavButton } from './NavButtons';
 
-export default function NavBar() {
+export default function NavBar({ toggleDrawer }) {
   const [auth, setAuth] = useState(true);
   const [anchorEl, setAnchorEl] = useState(null);
+  const { mode, setMode } = useColorScheme();
+
   const handleMenu = (event) => {
     setAnchorEl(event.currentTarget);
   };
-
+  const handleSelectTheme = (thisMode) => {
+    handleClose();
+    setMode(thisMode);
+  };
   const handleClose = () => {
     setAnchorEl(null);
   };
@@ -44,21 +57,25 @@ export default function NavBar() {
       >
         <Toolbar
           sx={{
-            backgroundColor: '#202124',
+            backgroundColor: 'background.default',
           }}
         >
-          <IconButton
-            size="large"
-            edge="start"
-            color="inherit"
-            aria-label="menu"
-            sx={{ mr: 2 }}
-          >
-            <MenuOutlined />
-          </IconButton>
+          <Tooltip title="Main Menu" placement="bottom">
+            <IconButton
+              size="large"
+              edge="start"
+              color="text.primary"
+              aria-label="main menu"
+              sx={{ mr: 2 }}
+              onClick={toggleDrawer}
+            >
+              <MenuOutlined />
+            </IconButton>
+          </Tooltip>
+
           <Box sx={{ flex: 1 }}>
             <Stack direction="row" alignItems="center">
-              <Box sx={{ display: 'flex', alignItems: 'center', mr: 6 }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', mr: 4 }}>
                 <Typography
                   variant="h5"
                   component="div"
@@ -67,6 +84,7 @@ export default function NavBar() {
                     fontWeight: 400,
                     display: 'flex',
                     gap: '2px',
+                    color: 'text.primary',
                   }}
                 >
                   Google
@@ -74,83 +92,67 @@ export default function NavBar() {
               </Box>
 
               <Stack direction="row" spacing={2} alignItems="center">
-                <Button
-                  variant="outlined"
-                  startIcon={<Luggage color="primary" />}
-                  sx={{
-                    borderRadius: 50,
-                    borderColor: 'grey.main',
-                    borderWidth: '0.7px', // Half the default thickness
-                    '&:hover': {
-                      borderWidth: '0.7px', // Keep it thin on hover too
-                    },
-                    color: 'text.primary',
-                    fontWeight: 400,
-                    padding: 1,
-                  }}
-                >
-                  <Typography sx={{ fontWeight: 700, fontSize: 10 }}>
-                    Travel
-                  </Typography>
-                </Button>
-                <Button
-                  variant="outlined"
-                  startIcon={<TravelExplore color="primary" />}
-                  sx={{
-                    borderRadius: 50,
-                    borderColor: 'grey.main',
-                    borderWidth: '0.7px', // Half the default thickness
-                    '&:hover': {
-                      borderWidth: '0.7px', // Keep it thin on hover too
-                    },
-                    color: 'text.primary',
-                    fontWeight: 400,
-                    padding: 1,
-                  }}
-                >
-                  <Typography sx={{ fontWeight: 700, fontSize: 10 }}>
-                    Explore
-                  </Typography>
-                </Button>
-                <Button
-                  variant="outlined"
-                  sx={{
-                    borderRadius: 50,
-                    borderColor: 'grey.main',
-                    borderWidth: '0.7px', // Half the default thickness
-                    '&:hover': {
-                      borderWidth: '0.7px', // Keep it thin on hover too
-                    },
-                    color: 'text.primary',
-                    fontWeight: 400,
-                    padding: 1,
-                  }}
-                >
-                  <Typography sx={{ fontWeight: 700, fontSize: 10 }}>
-                    Outlined
-                  </Typography>
-                </Button>
+                <NavButton
+                  textLabel="Travel"
+                  icon={
+                    <Luggage color="primary" sx={{ width: 18, height: 18 }} />
+                  }
+                />
+                <NavButton
+                  textLabel="Explore"
+                  icon={
+                    <TravelExplore
+                      color="primary"
+                      sx={{ width: 18, height: 18 }}
+                    />
+                  }
+                />
+                <NavButton
+                  textLabel="Flights"
+                  icon={
+                    <Flight color="primary" sx={{ width: 18, height: 18 }} />
+                  }
+                  selected={true}
+                />
+                <NavButton
+                  textLabel="Hotels"
+                  icon={
+                    <LocalHotel
+                      color="primary"
+                      sx={{ width: 18, height: 18 }}
+                    />
+                  }
+                />
+                <NavButton
+                  textLabel="Holiday Rentals"
+                  icon={
+                    <House color="primary" sx={{ width: 18, height: 18 }} />
+                  }
+                />
               </Stack>
             </Stack>
           </Box>
           {auth && (
-            <div>
-              <IconButton
-                size="large"
-                aria-label="account of current user"
-                aria-controls="menu-appbar"
-                aria-haspopup="true"
-                onClick={handleMenu}
-                color="inherit"
-              >
-                <AccountCircle />
-              </IconButton>
+            <Stack direction={'row'} spacing={1}>
+              <Tooltip title="Change Appearence" placement="bottom">
+                <IconButton
+                  size="large"
+                  aria-label="Change Appearence"
+                  aria-controls="menu-appbar"
+                  aria-haspopup="true"
+                  onClick={handleMenu}
+                  color="text.primary"
+                >
+                  {mode == 'light' ? <DarkMode /> : <LightModeOutlined />}
+                </IconButton>
+              </Tooltip>
+
               <Menu
                 id="menu-appbar"
                 anchorEl={anchorEl}
                 anchorOrigin={{
-                  vertical: 'top',
-                  horizontal: 'right',
+                  vertical: 'bottom',
+                  horizontal: 'left',
                 }}
                 keepMounted
                 transformOrigin={{
@@ -159,11 +161,100 @@ export default function NavBar() {
                 }}
                 open={Boolean(anchorEl)}
                 onClose={handleClose}
+                slotProps={{
+                  paper: {
+                    sx: {
+                      bgcolor: 'background.primary',
+                      padding: 1.5,
+                    },
+                  },
+                }}
               >
-                <MenuItem onClick={handleClose}>Profile</MenuItem>
-                <MenuItem onClick={handleClose}>My account</MenuItem>
+                <MenuItem
+                  divider
+                  disabled
+                  sx={{
+                    justifyContent: 'center',
+                    alignItems: 'baseline',
+                    mb: 1.5,
+                    mt: 0,
+                  }}
+                >
+                  <ListItemText
+                    primary="Appearance"
+                    slots={{ primary: Typography }}
+                    slotProps={{
+                      primary: {
+                        align: 'center',
+                        sx: {
+                          fontSize: '15px',
+                          fontWeight: 400,
+                        },
+                      },
+                    }}
+                  />
+                </MenuItem>
+                <MenuItem
+                  onClick={() => handleSelectTheme('system')}
+                  sx={{ paddingBottom: 2 }}
+                >
+                  {mode == 'system' && (
+                    <ListItemIcon>
+                      <Check />
+                    </ListItemIcon>
+                  )}
+                  <ListItemText>Use Device Default</ListItemText>
+                </MenuItem>
+                <MenuItem
+                  onClick={() => handleSelectTheme('dark')}
+                  sx={{ paddingBottom: 2 }}
+                >
+                  {mode == 'dark' && (
+                    <ListItemIcon>
+                      <Check />
+                    </ListItemIcon>
+                  )}
+                  <ListItemText>Dark Theme</ListItemText>
+                </MenuItem>
+                <MenuItem
+                  onClick={() => handleSelectTheme('light')}
+                  sx={{ paddingBottom: 1.5 }}
+                >
+                  {mode == 'light' && (
+                    <ListItemIcon>
+                      <Check />
+                    </ListItemIcon>
+                  )}
+                  <ListItemText>Light Theme</ListItemText>
+                </MenuItem>
               </Menu>
-            </div>
+              <Tooltip title="Google Apps" placement="bottom">
+                <IconButton
+                  size="large"
+                  aria-label="Google Apps"
+                  aria-controls="AccountMenu-appbar"
+                  aria-haspopup="true"
+                  // onClick={handleMenu}
+                  color="text.primary"
+                  sx={{ fontSize: '24px' }}
+                >
+                  <AppsRounded />
+                </IconButton>
+              </Tooltip>
+
+              <Tooltip title="Google Account" placement="bottom">
+                <IconButton
+                  size="large"
+                  aria-label="Google Account"
+                  aria-controls="Gmenu-appbar"
+                  aria-haspopup="true"
+                  // onClick={handlMenu}
+                  color="text.primary"
+                >
+                  <AccountCircle fontSize="medium" />
+                </IconButton>
+              </Tooltip>
+            </Stack>
           )}
         </Toolbar>
       </AppBar>
